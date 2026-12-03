@@ -43,6 +43,8 @@ jobs:
         working-directory: terraform
 
   deploy:
+    env:
+      AWS_REGION: us-east-1
     runs-on: ubuntu-latest
     needs: terraform
     environment: production
