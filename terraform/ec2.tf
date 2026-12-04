@@ -65,7 +65,6 @@ resource "aws_cloudwatch_event_target" "ec2_start_target" {
   target_id = "StartEC2"
   arn       = "arn:aws:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/${var.instance_id}"
   role_arn  = aws_iam_role.eventbridge_role.arn
-  target_type = "EC2"
   input       = jsonencode({ "instance-ids": [var.instance_id] })
 }
 
