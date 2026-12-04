@@ -29,6 +29,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.5.5
+  # Import existing IAM roles into Terraform state before init
   - name: Import existing IAM roles
     run: |
       set -e
@@ -36,9 +37,10 @@ jobs:
       terraform import aws_iam_role.openclaw_ec2_scheduler_role openclaw-ec2-scheduler-role || true
     working-directory: terraform
 
+  # Initialize Terraform after imports
   - name: Terraform Init
-        run: terraform init
-        working-directory: terraform
+    run: terraform init
+    working-directory: terraform
 
       - name: Terraform Validate
         run: terraform validate
