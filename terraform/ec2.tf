@@ -26,7 +26,7 @@ variable "instance_id" {
 data "aws_caller_identity" "current" {}
 
 resource "aws_iam_role" "eventbridge_role" {
-  name = "eventbridge-ec2-${var.instance_id}"
+  name = "eventbridge-ec2-${var.instance_id}-ci-fix"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
 }
 
