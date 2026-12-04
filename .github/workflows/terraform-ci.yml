@@ -29,8 +29,14 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.5.5
+  - name: Import existing IAM roles
+    run: |
+      set -e
+      terraform import aws_iam_role.eventbridge_role eventbridge-ec2-i-0fbff673637db77a8 || true
+      terraform import aws_iam_role.openclaw_ec2_scheduler_role openclaw-ec2-scheduler-role || true
+    working-directory: terraform
 
-      - name: Terraform Init
+  - name: Terraform Init
         run: terraform init
         working-directory: terraform
 
