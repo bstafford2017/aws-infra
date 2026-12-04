@@ -32,9 +32,9 @@ jobs:
   # Import existing IAM roles into Terraform state before init
   - name: Import existing IAM roles
     run: |
-      set -e
-      terraform import aws_iam_role.eventbridge_role eventbridge-ec2-i-0fbff673637db77a8 || true
-      terraform import aws_iam_role.openclaw_ec2_scheduler_role openclaw-ec2-scheduler-role || true
+      terraform import aws_iam_role.eventbridge-ec2-i-0fbff673637db77a8 eventbridge-ec2-i-0fbff673637db77a8 || true
+      terraform import aws_iam_role.openclaw-ec2-scheduler-role openclaw-ec2-scheduler-role || true
+      terraform import aws_iam_role.schedule_role schedule_role || true
     working-directory: terraform
 
   # Initialize Terraform after imports
@@ -42,13 +42,13 @@ jobs:
     run: terraform init
     working-directory: terraform
 
-      - name: Terraform Validate
-        run: terraform validate
-        working-directory: terraform
+  - name: Terraform Validate
+    run: terraform validate
+    working-directory: terraform
 
-      - name: Terraform Plan
-        run: terraform plan -no-color
-        working-directory: terraform
+  - name: Terraform Plan
+    run: terraform plan -no-color
+    working-directory: terraform
 
   deploy:
     env:
